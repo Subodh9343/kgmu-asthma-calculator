@@ -959,7 +959,13 @@ Rules:
                     from google.genai import types
                     client = genai.Client(api_key=api_key)
                     text = None
-                    for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
+                    for model_name in (
+                        "gemini-3.5-flash",        # current stable (verified Dec 2026)
+                        "gemini-3.5-flash-lite",   # cheaper / faster fallback
+                        "gemini-3.8-flash",        # newest, may be rate-limited
+                        "gemini-flash-latest",     # rolling alias
+                        "gemini-2.5-flash",        # legacy fallback
+                    ):
                         try:
                             resp = client.models.generate_content(
                                 model=model_name, contents=prompt,
