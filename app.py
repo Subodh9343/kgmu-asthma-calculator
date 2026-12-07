@@ -130,12 +130,12 @@ PRECAUTIONS = [
 # 1. PWA head tags + responsive "native app" CSS
 # ---------------------------------------------------------------------------
 PWA_HEAD = """
-<link rel="manifest" href="/app/static/manifest.json">
+<link rel="manifest" href="app/static/manifest.json">
 <meta name="theme-color" content="#0B5394">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="KGMU Asthma">
-<link rel="apple-touch-icon" href="/app/static/icon-192.png">
+<link rel="apple-touch-icon" href="app/static/icon-192.png">
 """
 
 APP_CSS = """
