@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "KGMU Asthma Calculator",
+  "short_name": "KGMU Asthma",
+  "description": "Neonatal asthma risk calculator - prenatal PM2.5 and NOTCH4 epigenetic tool. Research prototype, Dept. of Paediatrics, KGMU Lucknow.",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0B5394",
+  "theme_color": "#0B5394",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["medical", "health", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
