@@ -192,9 +192,31 @@ div.stDownloadButton > button { border-radius:10px; }
 
 
 def inject_pwa() -> None:
-    """Head tags for manifest/theme + service-worker registration."""
+    """Inject PWA manifest/theme tags + the app-like responsive CSS."""
     st.markdown(PWA_HEAD, unsafe_allow_html=True)
     st.markdown(APP_CSS, unsafe_allow_html=True)
+
+
+INSTALL_STEPS = """
+**KGMU Asthma ko phone par app ki tarah install karein**
+
+*Zaroori:* page **`https://`** se khula ho (plain `http://<PC-IP>` par browser
+install option chhupa deta hai). Streamlit Cloud ya kisi HTTPS tunnel ka link
+use karein.
+
+**Android (Chrome):** ⋮ menu → **"Add to Home screen"** (kabhi **"Install app"**)
+
+**iPhone / iPad (Safari):** **Share** button (□↑) → neeche scroll →
+**"Add to Home Screen"** → **Add**
+
+Install ke baad KGMU icon home screen par aayega aur bina address-bar ke khulega.
+"""
+
+
+def install_guide() -> None:
+    """Sidebar expander with device-specific 'Add to Home Screen' steps."""
+    with st.sidebar.expander("📲 Install as a mobile app"):
+        st.markdown(INSTALL_STEPS)
 
 
 # ---------------------------------------------------------------------------
@@ -578,8 +600,9 @@ def main() -> None:
             "its output as a study result or use it for clinical decisions.")
 
     # ------------------------------------------------------------------
-    # SIDEBAR: locality auto-fill + clinical inputs
+    # SIDEBAR: install-as-app guide + locality auto-fill + clinical inputs
     # ------------------------------------------------------------------
+    install_guide()
     st.sidebar.header("📍 Lucknow locality (PM2.5 auto-fill)")
     locality = st.sidebar.selectbox("Locality", list(LOCALITY_PM25), index=0,
                                     help=LOCALITY_HELP)
