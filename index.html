@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KGMU Asthma Calculator</title>
+<meta name="description" content="Neonatal asthma risk tool - research prototype, Department of Paediatrics, King George's Medical University, Lucknow.">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B5394">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KGMU Asthma">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<style>
+  :root { --kgmu: #0B5394; --kgmu-dark: #083a68; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    height: 100%; width: 100%;
+    overflow: hidden;
+    background: var(--kgmu);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  #app-frame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity .35s ease;
+    z-index: 1;
+  }
+  #app-frame.ready { opacity: 1; }
+
+  #splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: linear-gradient(160deg, #0B5394 0%, #083a68 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px;
+    transition: opacity .35s ease;
+  }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash img {
+    width: 104px; height: 104px;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.32);
+    background: #fff;
+  }
+  #splash h1 {
+    font-size: 19px; font-weight: 650; margin: 0; line-height: 1.35; max-width: 300px;
+  }
+  #splash p { margin: 0; font-size: 13px; opacity: .82; }
+  .spinner {
+    width: 26px; height: 26px; margin-top: 6px;
+    border: 3px solid rgba(255,255,255,.28);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 900ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #slow {
+    display: none;
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: .95;
+  }
+  #slow.show { display: block; }
+  #slow a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<iframe
+  id="app-frame"
+  title="KGMU Neonatal Asthma Risk Calculator"
+  src="https://kgmu-asthma-calculator-e2b9iqtymzzmxpspud3tum.streamlit.app/~/+/?embed=true"
+  allow="clipboard-read; clipboard-write; fullscreen"
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<div id="splash">
+  <img src="icon-192.png" alt="KGMU Asthma">
+  <h1>KGMU Asthma<br>Calculator</h1>
+  <p>Neonatal risk tool · KGMU Lucknow</p>
+  <div class="spinner"></div>
+  <div id="slow">
+    App start ho raha hai… (pehli baar 30–60 sec lag sakte hain)
+    <br>
+    <a href="https://kgmu-asthma-calculator-e2b9iqtymzzmxpspud3tum.streamlit.app/~/+/?embed=true">Direct kholo</a>
+  </div>
+</div>
+
+<script>
+  // ---- service worker (installable PWA) ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+    });
+  }
+
+  // ---- splash handling ----
+  var frame = document.getElementById('app-frame');
+  var splash = document.getElementById('splash');
+  var slow = document.getElementById('slow');
+  var done = false;
+
+  function ready() {
+    if (done) return;
+    done = true;
+    splash.classList.add('hide');
+    frame.classList.add('ready');
+    setTimeout(function () { splash.style.display = 'none'; }, 400);
+  }
+
+  frame.addEventListener('load', function () {
+    setTimeout(ready, 700);
+  });
+
+  // if the app is slow (cloud cold start), tell the user + offer direct link
+  setTimeout(function () {
+    if (!done) slow.classList.add('show');
+  }, 9000);
+
+  // safety net: hide splash even if load event never fires
+  setTimeout(function () { if (!done) frame.classList.add('ready'); }, 25000);
+</script>
+</body>
+</html>
