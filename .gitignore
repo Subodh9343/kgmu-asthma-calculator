@@ -1,0 +1,42 @@
+# ---------- secrets (NEVER commit) ----------
+.streamlit/secrets.toml
+secrets.toml
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+**/id_rsa
+**/id_ed25519
+
+# ---------- generated / private data (do NOT push) ----------
+*.joblib
+model_bundle.joblib
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# any participant-level or PHI data accidentally placed in repo
+cohort.csv
+*_cohort*.csv
+PHI*
+_private/
+_selftest/
+*_SELFTEST_NOT_STUDY_DATA_*
+
+# python / venv
+.venv/
+venv/
+env/
+*.egg-info/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# local test artifacts
+*.pdf.tmp
+screenshots/
+_local_tests/
