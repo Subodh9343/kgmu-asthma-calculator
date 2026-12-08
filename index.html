@@ -80,6 +80,29 @@
     opacity: .95;
   }
   #slow.show { display: block; }
+
+  /* small escape hatch if the app comes up blank (e.g. server rebuilding) */
+  #reload {
+    position: fixed;
+    right: 14px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 3;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(11, 83, 148, .92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    backdrop-filter: blur(6px);
+  }
+  #reload.show { display: inline-flex; animation: fadein .3s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   #slow a {
     display: inline-block;
     margin-top: 10px;
@@ -114,6 +137,8 @@
   </div>
 </div>
 
+<button id="reload" type="button" onclick="location.reload(true)">⟳ Reload</button>
+
 <script>
   // ---- service worker (installable PWA) ----
   if ('serviceWorker' in navigator) {
@@ -126,7 +151,10 @@
   var frame = document.getElementById('app-frame');
   var splash = document.getElementById('splash');
   var slow = document.getElementById('slow');
+  var reloadBtn = document.getElementById('reload');
   var done = false;
+  var startedAt = Date.now();
+  var retried = false;
 
   function ready() {
     if (done) return;
@@ -134,9 +162,19 @@
     splash.classList.add('hide');
     frame.classList.add('ready');
     setTimeout(function () { splash.style.display = 'none'; }, 400);
+    // show a reload pill for the first 25 s (escape hatch if the app is blank)
+    reloadBtn.classList.add('show');
+    setTimeout(function () { reloadBtn.classList.remove('show'); }, 25000);
   }
 
   frame.addEventListener('load', function () {
+    var elapsed = Date.now() - startedAt;
+    // an "instant" load almost always means an error page (server rebuilding), not the app
+    if (elapsed < 900 && !retried) {
+      retried = true;
+      setTimeout(function () { location.reload(); }, 1800);
+      return;
+    }
     setTimeout(ready, 700);
   });
 
