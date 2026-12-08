@@ -1,6 +1,6 @@
 /* KGMU Asthma Calculator - app shell service worker
    Caches only the shell (this origin). Never touches the Streamlit app. */
-const CACHE = 'kgmu-shell-v1';
+const CACHE = 'kgmu-shell-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
